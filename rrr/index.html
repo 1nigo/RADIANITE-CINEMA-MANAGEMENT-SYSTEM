@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- =========================================================
+     OWNER: Developer 2 · Paul Justin Santa Rosa (Front-end)
+     Radianite Entertainment System: page shell
+     UI only. No back end is connected yet.
+     ========================================================= -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radianite Entertainment System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/customer.css">
+<link rel="stylesheet" href="css/staff-admin.css">
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <div class="brand" onclick="goHome()">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F97316"/><stop offset="1" stop-color="#7C3AED"/></linearGradient></defs><path d="M16 2 29 16 16 30 3 16Z" fill="url(#lg)"/><path d="M16 9.5 22.5 16 16 22.5 9.5 16Z" fill="#fff"/><circle cx="16" cy="16" r="2.4" fill="#F97316"/></svg>
+      <div>RADIANITE<small>ENTERTAINMENT</small></div>
+    </div>
+    <nav class="links" id="links"></nav>
+    <div class="right">
+      <label class="role"><span>Demo view</span>
+        <select class="input" id="roleSel" onchange="setRole(this.value)" aria-label="Switch demo role">
+          <option value="customer">Customer</option><option value="staff">Staff</option><option value="admin">Admin</option>
+        </select>
+      </label>
+      <div id="acct"></div>
+      <button class="burger" onclick="document.getElementById('links').classList.toggle('open')" aria-label="Menu">☰</button>
+    </div>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<footer>
+  <div class="foot">
+    <span>© 2026 Radianite Entertainment</span>
+    <span>This product uses the TMDB API but is not endorsed or certified by TMDB.</span>
+  </div>
+</footer>
+
+<div id="modal" onclick="if(event.target===this)closeModal()"><div class="mbox" id="mbox"></div></div>
+<div id="toast" role="status" aria-live="polite"></div>
+<script src="js/data.js"></script>          
+<script src="js/utils.js"></script>         
+<script src="js/app.js"></script>           
+<script src="js/views/customer.js"></script>
+<script src="js/views/staff.js"></script>   
+<script src="js/views/admin.js"></script>   
+</body>
+</html>
