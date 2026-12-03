@@ -1,0 +1,336 @@
+/* =========================================================
+   OWNER: Developer 1 · Jhon Matthew Bitangcor (Back-end / API)
+   staff-admin.css: staff and admin screens
+   Box office, F&B point of sale, admin dashboard, Manage.
+   Uses the colours and components defined in base.css.
+   ========================================================= */
+
+/* ---------- box office ---------- */
+.bo {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.bo > * {
+    min-width: 0;
+}
+
+.result {
+    border-radius: 8px;
+    padding: 18px;
+    text-align: center;
+    margin-top: 14px;
+    border: 1px dashed var(--line);
+    color: var(--mut);
+}
+
+.result b {
+    display: block;
+    font: 700 22px var(--head);
+    letter-spacing: .05em;
+}
+
+.result.ok {
+    background: var(--okl);
+    color: var(--ok);
+    border: 0;
+}
+
+.result.warn {
+    background: var(--ol);
+    color: #9A3412;
+    border: 0;
+}
+
+.result.bad {
+    background: var(--badl);
+    color: var(--bad);
+    border: 0;
+}
+
+.cust {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    margin-top: 14px;
+    padding: 12px;
+    border-radius: 8px;
+    background: var(--pl);
+}
+
+.cust .avatar {
+    cursor: default;
+}
+
+/* ---------- F&B point of sale ---------- */
+.pos {
+    display: grid;
+    grid-template-columns: 1fr 360px;
+    gap: 24px;
+    align-items: start;
+}
+
+.pos > * {
+    min-width: 0;
+}
+
+.items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+    margin-top: 16px;
+}
+
+.item {
+    text-align: left;
+    cursor: pointer;
+    padding: 14px;
+    border-radius: 10px;
+    border: 1px solid var(--line);
+    background: #fff;
+    font: inherit;
+    color: inherit;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.item:hover {
+    border-color: var(--o);
+}
+
+.item:disabled {
+    opacity: .5;
+    cursor: not-allowed;
+}
+
+.item .ic {
+    font-size: 22px;
+    margin-bottom: 6px;
+}
+
+.item b {
+    font-size: 14px;
+}
+
+.item .pr {
+    font: 700 15px var(--head);
+    color: var(--p);
+    margin: 2px 0 6px;
+}
+
+.cline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.cline .n {
+    flex: 1;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.qty {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 600 14px var(--head);
+}
+
+.qty button {
+    width: 26px;
+    height: 26px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: #fff;
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--p);
+}
+
+/* ---------- admin dashboard ---------- */
+.kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 20px;
+}
+
+.kpi .k {
+    font-size: 12.5px;
+    color: var(--mut);
+    font-weight: 600;
+}
+
+.kpi .v {
+    font: 700 26px var(--head);
+    color: var(--p);
+    margin: 4px 0;
+}
+
+.kpi .d {
+    font-size: 12.5px;
+    color: var(--mut);
+}
+
+.kpi.hl {
+    background: var(--p);
+    border-color: var(--p);
+}
+
+.kpi.hl .k,
+.kpi.hl .d {
+    color: #D8CCF5;
+}
+
+.kpi.hl .v {
+    color: #fff;
+}
+
+.dash {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 20px;
+}
+
+.dash > * {
+    min-width: 0;
+}
+
+.bars {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    height: 180px;
+    padding-top: 20px;
+    border-bottom: 1px solid var(--line);
+}
+
+.bar {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    height: 100%;
+}
+
+.bar i {
+    display: block;
+    width: 100%;
+    max-width: 36px;
+    min-height: 2px;
+    border-radius: 4px 4px 0 0;
+    background: var(--p2);
+}
+
+.bar em {
+    font: 600 11px var(--head);
+    font-style: normal;
+    color: var(--p);
+}
+
+.bar span {
+    font-size: 11.5px;
+    color: var(--mut);
+}
+
+.alert {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.alert:last-child {
+    border: 0;
+}
+
+.alert .n {
+    flex: 1;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.fb {
+    padding: 10px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+}
+
+.fb:last-child {
+    border: 0;
+}
+
+.fstars {
+    color: var(--o);
+}
+
+/* ---------- Manage ---------- */
+.mhead {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+}
+
+.minis {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 18px;
+}
+
+.minis .card {
+    padding: 16px;
+}
+
+.res {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid var(--line);
+    margin-top: 10px;
+}
+
+.res .rinfo {
+    flex: 1;
+    font-size: 13.5px;
+}
+
+/* ---------- responsive ---------- */
+@media (max-width: 1000px) {
+    .bo,
+    .kpis {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .dash {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 900px) {
+    .pos,
+    .minis {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 720px) {
+    .bo,
+    .kpis {
+        grid-template-columns: 1fr;
+    }
+}
