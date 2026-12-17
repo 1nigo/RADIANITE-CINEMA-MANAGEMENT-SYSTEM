@@ -6,6 +6,7 @@
    My Account, login / register.
    ========================================================= */
 
+/* ---------- Home / Now Showing ---------- */
 V.home = () => {
   const f = MOVIES.find(m => m.status === 'now') || MOVIES[0];
   return `
@@ -23,7 +24,7 @@ V.home = () => {
         <div><b>${CONFIG.seatHoldMinutes} min</b><span>Seat hold while you pay</span></div>
       </div>
     </div>
-    <div class="hero-art">${poster(f,'big')}</div>
+    <div class="hero-art">${poster(f,'big')}${f.times ? `<div class="hero-tag">Next show<b>${f.times[0]} · ${f.aud}</b></div>` : ''}</div>
   </section>
   <section id="browse">
     <div class="toolbar">
@@ -56,7 +57,7 @@ function gridHTML() {
 function refreshGrid() { $('#grid').innerHTML = gridHTML(); }
 function pickTime(id, t) { S.booking = {id, time: t, day: S.day}; S.sel = []; S.holdUntil = null; S.promo = null; go('seats'); }
 
-
+/* ---------- Movie details ---------- */
 V.details = () => {
   const m = byId(S.p.id) || MOVIES[0];
   return `
@@ -86,7 +87,7 @@ V.details = () => {
   </div>`;
 };
 
-
+/* ---------- Seat selection (customers and staff walk-ins) ---------- */
 V.seats = () => {
   S.booking = S.booking || {id: MOVIES[0].id, time: MOVIES[0].times[0], day: 0};
   const b = S.booking, m = byId(b.id);
@@ -146,7 +147,7 @@ function toggleSeat(id) {
   if (!S.sel.length) S.holdUntil = null;
   $('#seatmap').innerHTML = seatRows(); $('#summary').innerHTML = seatSummary(); tick();
 }
-
+/* 5-minute hold countdown (shown on seats, checkout and walk-in payment) */
 function tick() {
   clearInterval(S.timer);
   const box = $('#timerBox'); if (!box) return;
@@ -163,6 +164,7 @@ function tick() {
   upd(); S.timer = setInterval(upd, 1000);
 }
 
+/* ---------- Checkout ---------- */
 V.checkout = () => {
   if (!S.booking || !S.sel.length) return empty('No seats selected yet.', `<br><button class="btn" onclick="go('home')">Browse movies</button>`);
   const b = S.booking, m = byId(b.id), t = totals();
@@ -207,7 +209,7 @@ function applyPromo() {
   if (p) { S.promo = p; render(); toast('Promo code applied.'); return; }
   el.classList.add('bad'); msg.innerHTML = `<span class="err">“${v}” is not a valid or active promo code.</span>`;
 }
-function pay() {   
+function pay() {   // later: POST /api/v1/bookings, then open the PayMongo checkout link
   modal(`<div class="center"><div class="spinner"></div><h3>Connecting to PayMongo…</h3><p class="meta">Test mode</p></div>`);
   setTimeout(() => {
     closeModal(); clearInterval(S.timer); S.holdUntil = null;
@@ -215,7 +217,7 @@ function pay() {
   }, 1400);
 }
 
-
+/* ---------- E-ticket ---------- */
 V.ticket = () => {
   if (!S.booking || !S.sel.length) return empty('No e-ticket to show yet.', `<br><button class="btn" onclick="go('home')">Browse movies</button>`);
   const b = S.booking, m = byId(b.id), paid = S.p.paid ?? totals().total;
@@ -238,7 +240,7 @@ V.ticket = () => {
   </div>`;
 };
 
-
+/* ---------- My Account ---------- */
 V.account = () => {
   const toNext = Math.max(0, USER.nextTierPoints - USER.points);
   const pct = USER.nextTierPoints ? Math.min(100, USER.points / USER.nextTierPoints * 100) : 0;
@@ -306,6 +308,7 @@ function cancelBooking(i) {
     <button class="btn" onclick="BOOKINGS[${i}].status='Cancelled';closeModal();render();toast('Booking cancelled. Refund requested.')">Yes, cancel</button></div>`);
 }
 
+/* ---------- Login / Register ---------- */
 V.login = () => `
   <div class="auth">
     <div class="auth-art">
@@ -324,7 +327,7 @@ V.login = () => `
       <p class="fine center">Staff and admins use the same login. What you can see depends on your role.</p>
     </div>
   </div>`;
-function submitAuth(e) {   
+function submitAuth(e) {   // later: POST /api/v1/auth/login or /auth/register
   e.preventDefault(); let ok = true;
   const err = (id, msg) => { $('#' + id).classList.toggle('bad', !!msg); $('#' + id + '-e').textContent = msg || ''; if (msg) ok = false; };
   const val = id => ($('#' + id)?.value || '').trim();

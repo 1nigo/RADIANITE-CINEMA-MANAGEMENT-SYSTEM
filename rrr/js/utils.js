@@ -24,7 +24,8 @@ function closeModal() { $('#modal').classList.remove('open'); }
 function empty(msg, btn = '') { return `<div class="empty">${msg}${btn}</div>`; }
 
 function poster(m, cls = '') {
-  return `<div class="poster ${cls}" style="background:${m.g}"><span class="rate">${m.rate}</span><b>${m.title}</b></div>`;
+  return `<div class="poster ${cls}" style="background:${m.g}"><span class="orb"></span><span class="ring"></span><span class="scan"></span>
+    <span class="rate">${m.rate}</span><small>Radianite presents</small><b>${m.title}</b></div>`;
 }
 function tabs(key, items) {
   return `<div class="tabs" role="tablist">${items.map(([v, l]) =>
@@ -50,6 +51,7 @@ function qr(seed) {
   return `<svg class="qr" viewBox="-1 -1 ${n+2} ${n+2}" shape-rendering="crispEdges" role="img" aria-label="Ticket QR code"><rect x="-1" y="-1" width="${n+2}" height="${n+2}" fill="#fff"/>${r}${fin(0,0)}${fin(n-7,0)}${fin(0,n-7)}</svg>`;
 }
 
+/* Price total = seats − membership discount − promo discount (FR-16) */
 function totals() {
   const sub = S.sel.reduce((a, id) => a + price(id), 0);
   const mem = Math.round(sub * USER.discountPct) / 100;
@@ -57,6 +59,7 @@ function totals() {
   return {sub, mem, pro, total: sub - mem - pro};
 }
 
+/* Table of today's screenings (box office + admin dashboard) */
 function screeningTable() {
   const rows = SCREENINGS.map(s => {
     const m = byId(s.movieId), pct = s.cap ? Math.round(s.booked / s.cap * 100) : 0;

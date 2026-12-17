@@ -6,11 +6,11 @@
    ========================================================= */
 const S = {
   role: 'customer', view: 'home', p: {}, logged: false,
-  tab: 'now', genre: 'All genres', q: '', day: 0,          
-  booking: null, sel: [], holdUntil: null, timer: null,    
-  promo: null, ref: '',                                    
-  accTab: 'bookings', authTab: 'login', stars: 0,          
-  cart: {}, posCat: 'All', mTab: 'movies',                
+  tab: 'now', genre: 'All genres', q: '', day: 0,          // browsing
+  booking: null, sel: [], holdUntil: null, timer: null,    // seat selection
+  promo: null, ref: '',                                    // checkout
+  accTab: 'bookings', authTab: 'login', stars: 0,          // account / login
+  cart: {}, posCat: 'All', mTab: 'movies',                 // staff / admin
 };
 
 const NAV = {
@@ -19,7 +19,7 @@ const NAV = {
   admin:    [['dashboard','Dashboard'], ['manage','Manage'], ['home','Customer site']],
 };
 const HOME = { customer: 'home', staff: 'boxoffice', admin: 'dashboard' };
-const V = {};   
+const V = {};   // screens are added by the view files
 
 function go(v, p = {}) {
   if (!['seats','checkout','walkpay'].includes(v)) clearInterval(S.timer);
@@ -37,7 +37,7 @@ function render() {
   $('#acct').innerHTML = (S.role === 'customer' && !S.logged)
     ? `<button class="btn sm" onclick="go('login')">Log in</button>`
     : `<div class="avatar" title="Account" onclick="${S.role==='customer' ? "go('account')" : `toast('Signed in as ${S.role}')`}">${label}</div>`;
-  $('#app').innerHTML = `<div class="wrap">${(V[S.view] || V.home)()}</div>`;
+  $('#app').innerHTML = `<div class="wrap fade">${(V[S.view] || V.home)()}</div>`;
   if (['seats','checkout','walkpay'].includes(S.view)) tick();
 }
 
