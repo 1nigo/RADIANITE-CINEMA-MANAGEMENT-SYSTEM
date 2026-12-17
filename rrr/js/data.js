@@ -97,5 +97,3 @@ let STATS = {
   fbMonthRevenue: 0, fbMonthCost: 0,
   avgRating: 0, reviewCount: 0,
 };
-
-//hello
