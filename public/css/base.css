@@ -155,20 +155,7 @@ button {
     gap: 10px;
 }
 
-.role {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 12px;
-    color: var(--mut);
-}
 
-.role select {
-    width: auto;
-    padding: 7px 10px;
-    border-radius: 10px;
-    font-size: 13px;
-}
 
 .avatar {
     width: 36px;
@@ -960,9 +947,6 @@ footer {
         margin-right: auto;
     }
 
-    .role span {
-        display: none;
-    }
 
     .wrap {
         padding: 20px 16px 48px;
@@ -1009,10 +993,6 @@ footer {
         letter-spacing: 0.14em;
     }
 
-    .role select {
-        padding: 6px 4px;
-        font-size: 12px;
-    }
 
     .avatar {
         width: 32px;
@@ -1023,5 +1003,54 @@ footer {
     .burger {
         width: 34px;
         height: 34px;
+    }
+}
+
+/* ---------- connected app additions ---------- */
+.acct-box {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.poster.img {
+    box-shadow: 0 14px 30px -18px rgba(42, 15, 92, 0.7);
+}
+
+.time:disabled {
+    pointer-events: none;
+}
+
+select.input {
+    cursor: pointer;
+}
+
+/* print only the ticket or receipt (Print / save as PDF) */
+@media print {
+    .nav,
+    footer,
+    .back,
+    .centerbtns,
+    .mbtns,
+    #toast {
+        display: none !important;
+    }
+
+    body {
+        background: #fff;
+    }
+
+    .ticket {
+        box-shadow: none;
+        break-inside: avoid;
+    }
+
+    #modal.open {
+        position: static;
+        background: none;
+    }
+
+    #modal.open ~ * {
+        display: none;
     }
 }

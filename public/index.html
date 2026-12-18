@@ -4,7 +4,7 @@
 <!-- =========================================================
      OWNER: Developer 2 · Paul Justin Santa Rosa (Front-end)
      Radianite Entertainment System: page shell
-     UI only. No back end is connected yet.
+     Talks only to our own REST API (/api/v1).
      ========================================================= -->
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -26,11 +26,6 @@
     </div>
     <nav class="links" id="links"></nav>
     <div class="right">
-      <label class="role"><span>Demo view</span>
-        <select class="input" id="roleSel" onchange="setRole(this.value)" aria-label="Switch demo role">
-          <option value="customer">Customer</option><option value="staff">Staff</option><option value="admin">Admin</option>
-        </select>
-      </label>
       <div id="acct"></div>
       <button class="burger" onclick="document.getElementById('links').classList.toggle('open')" aria-label="Menu">☰</button>
     </div>
