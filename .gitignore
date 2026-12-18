@@ -1,0 +1,6 @@
+# OWNER: Developer 1 · Jhon Matthew Bitangcor
+node_modules/
+.env
+*.log
+.DS_Store
+coverage/
